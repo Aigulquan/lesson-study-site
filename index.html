@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LS JOO Aktau | Lesson Study</title>
+
+  <!--
+  =========================================================
+  ДОСЫМ, МҰНДА ӨЗГЕРТЕТІН НЕГІЗГІ ЖЕРЛЕР:
+
+  1) ЛОГОТИП:
+     <img class="logo" src="LOGO_IMAGE_LINK" ...>
+     LOGO_IMAGE_LINK орнына Google Drive-тағы логотип суретінің direct image link қой.
+     Егер локалды қолдансаң: src="images/logo.png"
+
+  2) БАСТЫ СУРЕТ / МҰҚАБА:
+     COVER_IMAGE_LINK орнына Drive direct image link немесе images/cover.jpg қой.
+
+  3) ЗЕРТТЕУ ГРАФИКТЕРІ:
+     GRAPH_QUALITY_IMAGE_LINK, GRAPH_HEATMAP_IMAGE_LINK,
+     GRAPH_CORRELATION_IMAGE_LINK, GRAPH_ACTIVITY_IMAGE_LINK орнына
+     график суреттерінің direct image link қой.
+
+  4) ТОП МҮШЕЛЕРІ ФОТОСЫ:
+     TEAM_AIGUL_IMAGE_LINK, TEAM_GULZHAN_IMAGE_LINK т.б. орнына фото сілтемесін қой.
+     Фото жоқ болса, src="" қалдырмай, images/avatar.png сияқты ортақ сурет қой.
+
+  5) ПОРТФОЛИО МАТЕРИАЛДАРЫ:
+     PORTFOLIO_BUYRYQ_LINK, PORTFOLIO_HATTAMA_LINK т.б. орнына Google Drive файл сілтемесін қой.
+
+  6) ЖИ ҚҰРАЛДАРЫ:
+     AI_GPT_LINK, AI_GEMINI_LINK, AI_NAPKIN_LINK т.б. орнына қолданған ЖИ сілтемесін қой.
+
+  Google Drive суретін сайтта көрсету үшін ыңғайлы формат:
+  https://drive.google.com/thumbnail?id=FILE_ID&sz=w1200
+
+  Ал құжат/папка ашылатын сілтеме үшін кәдімгі Share link қоюға болады:
+  https://drive.google.com/file/d/FILE_ID/view?usp=sharing
+  =========================================================
+  -->
+
+  <style>
+    :root{
+      --navy:#082a55;
+      --blue:#0f67c7;
+      --gold:#d4a45f;
+      --bg:#f5f8fc;
+      --text:#1b2533;
+      --muted:#667085;
+      --white:#fff;
+      --border:#d9e2ef;
+      --shadow:0 18px 45px rgba(8,42,85,.14);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--text);background:linear-gradient(135deg,#fff 0%,#edf4fb 100%);line-height:1.65}
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+    .nav{max-width:1180px;margin:0 auto;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:18px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;color:var(--navy)}
+    .logo{width:48px;height:48px;object-fit:contain;border-radius:12px;background:#fff;padding:4px;border:1px solid var(--border);box-shadow:0 8px 20px rgba(8,42,85,.08)}
+    .menu{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;font-size:14px;color:var(--navy)}
+    .menu a{padding:8px 10px;border-radius:999px;font-weight:700}
+    .menu a:hover{background:#eef5ff}
+
+    .hero{position:relative;overflow:hidden;background:radial-gradient(circle at 12% 18%,rgba(15,103,199,.18),transparent 28%),radial-gradient(circle at 82% 18%,rgba(212,164,95,.18),transparent 28%),linear-gradient(135deg,#fff 0%,#eef6ff 100%)}
+    .hero:before,.hero:after{content:"";position:absolute;width:340px;height:340px;border:1px solid rgba(15,103,199,.14);border-radius:50%;pointer-events:none}
+    .hero:before{left:-120px;top:120px}.hero:after{right:-110px;bottom:-80px}
+    .hero-inner{max-width:1180px;margin:0 auto;padding:90px 22px 80px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;position:relative}
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid rgba(212,164,95,.45);background:rgba(255,255,255,.76);color:var(--navy);border-radius:999px;font-weight:800;font-size:14px}
+    h1{margin:22px 0 18px;color:var(--navy);font-size:clamp(34px,5vw,62px);line-height:1.08;letter-spacing:-1.5px}
+    .hero p{font-size:19px;color:#344054;max-width:720px;margin:0 0 28px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 18px;border-radius:14px;font-weight:900;border:1px solid transparent;transition:.2s ease}
+    .btn.primary{background:var(--navy);color:#fff;box-shadow:var(--shadow)}
+    .btn.secondary{background:#fff;color:var(--navy);border-color:var(--border)}
+    .btn:hover{transform:translateY(-2px)}
+    .hero-card{background:rgba(255,255,255,.84);border:1px solid rgba(217,226,239,.9);border-radius:30px;padding:22px;box-shadow:var(--shadow)}
+    .hero-cover{width:100%;height:330px;object-fit:cover;border-radius:22px;border:1px solid var(--border);background:linear-gradient(135deg,#eaf3ff,#fff);margin-bottom:18px}
+    .hero-card h3{margin:0 0 14px;color:var(--navy);font-size:24px}
+    .stat-grid{display:grid;gap:12px;margin-top:18px}.stat{border-radius:20px;background:linear-gradient(135deg,#f8fbff,#edf5ff);border:1px solid var(--border);padding:16px;display:flex;justify-content:space-between;gap:12px;align-items:center}.stat strong{font-size:26px;color:var(--blue)}
+
+    section{max-width:1180px;margin:0 auto;padding:74px 22px}
+    .section-title{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:28px}
+    .section-title h2{margin:0;color:var(--navy);font-size:clamp(28px,4vw,42px);line-height:1.15}.section-title span{color:var(--gold);font-weight:900;font-size:15px;letter-spacing:1px;text-transform:uppercase}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .card{background:#fff;border:1px solid var(--border);border-radius:26px;padding:24px;box-shadow:0 12px 34px rgba(8,42,85,.08)}
+    .card h3{margin:0 0 10px;color:var(--navy);font-size:21px}.card p{margin:0;color:#475467}.pill{display:inline-block;padding:7px 10px;border-radius:999px;background:#edf5ff;color:var(--navy);font-size:13px;font-weight:900;margin-bottom:12px}
+
+    .timeline{display:grid;gap:16px;counter-reset:step}.step{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:start;background:#fff;border:1px solid var(--border);border-radius:24px;padding:18px}.step:before{counter-increment:step;content:counter(step);width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;display:grid;place-items:center;font-size:26px;font-weight:900}.step h3{margin:0 0 4px;color:var(--navy)}.step p{margin:0;color:#475467}
+
+    .table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:26px;box-shadow:0 12px 34px rgba(8,42,85,.08)}table{border-collapse:collapse;width:100%;min-width:760px}th,td{padding:15px 16px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}th{background:var(--navy);color:#fff;font-size:14px;letter-spacing:.2px}tr:last-child td{border-bottom:0}
+
+    .member{background:#fff;border:1px solid var(--border);border-radius:26px;overflow:hidden;box-shadow:0 12px 34px rgba(8,42,85,.08)}
+    .member img{width:100%;height:260px;object-fit:cover;background:#edf5ff;border-bottom:1px solid var(--border)}
+    .member-body{padding:20px}.member h3{margin:0 0 6px;color:var(--navy)}.member p{margin:0;color:#475467}.role{display:inline-block;margin-bottom:10px;padding:6px 10px;border-radius:999px;background:#fff4df;color:#7a560f;border:1px solid rgba(212,164,95,.35);font-size:12px;font-weight:900}
+
+    .metric-card{background:linear-gradient(135deg,var(--navy),#173f77);color:#fff;border-radius:30px;padding:28px;box-shadow:var(--shadow)}.metric-card h3{margin:0 0 16px;font-size:24px}.metric-row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,.24);padding:16px 0;align-items:center}.metric-row strong{font-size:42px}.metric-row span{opacity:.9}
+    .image-card{background:#fff;border:1px solid var(--border);border-radius:26px;overflow:hidden;box-shadow:0 12px 34px rgba(8,42,85,.08)}.image-card img{width:100%;height:320px;object-fit:cover;background:#f4f7fb;border-bottom:1px solid var(--border)}.image-card .caption{padding:18px 20px 22px}.image-card h3{margin:0 0 8px;color:var(--navy)}.image-card p{margin:0 0 12px;color:#475467}
+
+    .link-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 12px;border-radius:12px;background:var(--navy);color:#fff;font-weight:900;font-size:13px;margin-top:12px}.link-btn.gold{background:var(--gold);color:#20160a}.link-btn:hover{filter:brightness(.96)}
+
+    .portfolio-list{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}.portfolio-item{min-height:142px;background:#fff;border:1px solid var(--border);border-radius:22px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 24px rgba(8,42,85,.07);transition:.2s ease}.portfolio-item:hover,.ai-tool:hover{transform:translateY(-4px);border-color:rgba(15,103,199,.45);box-shadow:0 16px 34px rgba(8,42,85,.12)}.portfolio-item b{color:var(--navy);font-size:15px;line-height:1.25}.portfolio-item small{color:var(--blue);font-weight:800;margin-top:8px}.num{width:34px;height:34px;border-radius:12px;background:#edf5ff;color:var(--blue);display:grid;place-items:center;font-weight:900}
+    .ai-tool{min-height:158px;background:#fff;border:1px solid var(--border);border-radius:22px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 24px rgba(8,42,85,.07);transition:.2s ease}.ai-tool b{color:var(--navy);font-size:18px}.ai-tool small{color:var(--blue);font-weight:800}.tool-type{display:inline-block;color:#7a560f;background:#fff4df;border:1px solid rgba(212,164,95,.4);padding:5px 8px;border-radius:999px;font-size:12px;font-weight:900;width:fit-content}
+    .quote{border-left:5px solid var(--gold);padding:18px 22px;background:#fffaf2;border-radius:0 18px 18px 0;color:#4b5565;font-style:italic}
+    footer{background:var(--navy);color:#fff;padding:34px 22px;margin-top:48px}.footer-inner{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+
+    @media(max-width:980px){.hero-inner,.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}.portfolio-list{grid-template-columns:repeat(2,1fr)}.section-title{display:block}.menu{display:none}}
+    @media(max-width:560px){section{padding:52px 16px}.hero-inner{padding:64px 16px}.portfolio-list{grid-template-columns:1fr}.step{grid-template-columns:1fr}.metric-row strong{font-size:34px}.image-card img{height:240px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Басты бет">
+        <img class="logo" src="https://drive.google.com/thumbnail?id=1lukdCrgYBQ9BXIwLF9n_uJr5KmQymhQI&sz=w1200" alt="JOO HS логотипі" />
+        <span>LS JOO Aktau</span>
+      </a>
+      <div class="menu">
+        <a href="#home">Басты бет</a>
+        <a href="#about">Зерттеу</a>
+        <a href="#stages">LS кезеңдері</a>
+        <a href="#tasks">Тапсырмалар</a>
+        <a href="#team">Зерттеу тобы</a>
+        <a href="#ai-tools">ЖИ</a>
+        <a href="#results">Нәтиже</a>
+        <a href="#portfolio">Портфолио</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home" class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="badge">LS JOO Aktau · JOO HIGH SCHOOL · 2025–2026 оқу жылы</span>
+        <h1>ЖИ қолдаулы жұптық жұмыс арқылы белсенді оқу әрекеттерін білім сапасымен корреляциялау</h1>
+        <p>Бұл сайт JOO HS Ақтау мектебінде жүргізілген Lesson Study зерттеу жобасының негізгі мазмұнын ұсынады: зерттеу тақырыбы, мектеп атауы, зерттеу тобы, қысқаша мақсат, JOO HS стиліндегі визуал, қолданылған ЖИ құралдары, деректер, нәтижелер және портфолио материалдары.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#portfolio">Портфолионы қарау</a>
+          <a class="btn secondary" href="#results">Нәтижелерге өту</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <img class="hero-cover" src="https://drive.google.com/thumbnail?id=1Jt2-gN8e_9Ye5-vviDtIOPD2EMN-ArPk&sz=w1200"Lesson Study жобасының басты визуалы" />
+        <h3>Зерттеу жобасының қысқаша паспорты</h3>
+        <p>Жоба Science және Қазақстан тарихы сабақтарында ЖИ қолдаулы жұптық жұмыстың оқушы белсенділігі мен білім сапасына ықпалын зерделеуге бағытталған.</p>
+        <div class="stat-grid">
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <section id="about">
+    <div class="section-title"><h2>Зерттеу туралы</h2><span>Өзектілік · Мақсат · Міндет · Нысан</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="pill">Өзектілігі</span><h3>Белсенді оқу әрекетін күшейту</h3><p>Зерттеу оқушылардың сабақта пікір айту, дәлелдеу, жұппен талқылау және ЖИ арқылы алынған ақпаратты тексеру әрекеттерін дамыту қажеттілігінен туындады.</p></div>
+      <div class="card"><span class="pill">Мақсаты</span><h3>Белсенділік пен білім сапасын байланыстыру</h3><p>Тарих және Science сабақтарында ЖИ қолдаулы жұптық жұмыстың оқушылардың белсенді оқу әрекеттеріне ықпалын зерттеу және білім сапасымен байланысын анықтау.</p></div>
+      <div class="card"><span class="pill">Міндеттері</span><h3>Зерттеу әрекеттері</h3><p>Бастапқы сауалнама алу, сыныпты бақылау, зерттеу сабақтарын өткізу, ЖИ қолдаулы тапсырмаларды қолдану, деректерді талдау және қорытынды ұсыну.</p></div>
+      <div class="card"><span class="pill">Зерттеу сұрағы</span><h3>ЖИ қолдауы қандай өзгеріс береді?</h3><p>ЖИ қолдаулы жұптық жұмыс оқушылардың сабақтағы белсенді оқу әрекетін арттырып, білім сапасына оң әсер ете ала ма?</p></div>
+      <div class="card"><span class="pill">Зерттеу нысаны</span><h3>7 «А» сыныбы</h3><p>Зерттеу нысаны ретінде 7 «А» сыныбының Science және Қазақстан тарихы сабақтарындағы оқу әрекеті мен білім сапасы қарастырылды.</p></div>
+      <div class="card"><span class="pill">Күтілетін нәтиже</span><h3>Саналы оқу серіктестігі</h3><p>Оқушылар ЖИ жауабын дайын мәтін ретінде емес, талдауға, тексеруге, дәлелдеуге және өнім жасауға арналған тірек ретінде қолданады.</p></div>
+    </div>
+  </section>
+
+  <section id="stages">
+    <div class="section-title"><h2>Lesson Study кезеңдері</h2><span>Бақылау · Сауалнама · Сабақ · Талдау</span></div>
+    <div class="timeline">
+      <div class="step"><div><h3>Бастапқы бақылау</h3><p>Сыныптың жалпы оқу белсенділігі мен сабақтағы оқу әрекеті зерделеніп, зерттеу мәселесін анықтауға негіз болатын бастапқы деректер жиналды.</p></div></div>
+      <div class="step"><div><h3>Бастапқы сауалнама</h3><p>Оқушылар мен мұғалімдерден алынған сауалнама арқылы тапсырма орындау, пікір айту, дәлелдеу және көмек сұрау ерекшеліктері анықталды.</p></div></div>
+      <div class="step"><div><h3>Зерттеу сабақтары</h3><p>Science және Қазақстан тарихы пәндері бойынша ЖИ қолдаулы жұптық тапсырмалар қолданылып, сабақ барысы бақылау парақтары арқылы тіркелді.</p></div></div>
+      <div class="step"><div><h3>Бақылау парақтары</h3><p>Оқушылардың жалпы сыныптық белсенділігі, жұптық талқылауы, ЖИ жауабын тексеруі және өнім қорғауы сандық әрі сапалық тұрғыда белгіленді.</p></div></div>
+      <div class="step"><div><h3>Талдау</h3><p>Белсенділік пен білім сапасының өзгерісі, сауалнама нәтижелері, сабақтан кейінгі сұхбаттар және корреляциялық байланыс қарастырылды.</p></div></div>
+      <div class="step"><div><h3>Қорытынды</h3><p>Зерттеу нәтижелері негізінде ЖИ қолдаулы жұптық жұмысты тиімді қолдану бойынша әдістемелік ұсыныстар әзірленді.</p></div></div>
+    </div>
+  </section>
+
+  <section id="tasks">
+    <div class="section-title"><h2>ЖИ қолдаулы жұптық тапсырмалар</h2><span>Science · Қазақстан тарихы</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Пән</th><th>Сабақ тақырыбы</th><th>ЖИ құралы</th><th>Сабақ соңындағы өнім</th></tr></thead>
+        <tbody>
+          <tr><td>Science</td><td>Comparing metals and non-metals</td><td>GPT / Gemini + Napkin AI</td><td>Салыстыру кестесі</td></tr>
+          <tr><td>Science</td><td>Acids and alkalis: hazard symbols</td><td>Storybook AI</td><td>Lab Safety Storybook</td></tr>
+          <tr><td>Science</td><td>Use the pH scale</td><td>Gemini</td><td>pH Scale and Indicator Colours инфографикасы</td></tr>
+          <tr><td>Science</td><td>Sound waves</td><td>GPT / Gemini + Video tool</td><td>30–45 секундтық түсіндірме видео</td></tr>
+          <tr><td>Science</td><td>Structure of the Earth</td><td>Vids / VEO</td><td>Жер қабаттары туралы видео</td></tr>
+          <tr><td>Қазақстан тарихы</td><td>Қазақтар және ортаазиялық хандықтар</td><td>GPT / Gemini + Napkin AI</td><td>Тарихи деректерді салыстыру кестесі</td></tr>
+          <tr><td>Қазақстан тарихы</td><td>Ресей империясының отарлық саясаты</td><td>GPT / Gemini + Napkin AI</td><td>Себеп-салдарлық кесте</td></tr>
+          <tr><td>Қазақстан тарихы</td><td>Қазақтардың 1860–1870 жылдардағы азаттық күресі</td><td>Notebook LM</td><td>Инфографика</td></tr>
+          <tr><td>Қазақстан тарихы</td><td>Жаппай отаршылдық қоныс аудару саясаты</td><td>GPT / Gemini</td><td>ЖИ дерегі мен оқулық дерегін салыстыру</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="section-title"><h2>Зерттеу тобының мүшелері</h2><span>Фото · Рөл · Жауапкершілік</span></div>
+    <div class="grid-3">
+      <div class="member"><img src="https://drive.google.com/thumbnail?id=16H_jcH10CzqlAXjMmBhVIckC7aKG8OJz&sz=w1200" alt="Балгалиева Айгуль"><div class="member-body"><span class="role">Зерттеу жетекшісі</span><h3>Балгалиева Айгуль</h3><p>Зерттеу бағытын үйлестіреді, әдістемелік негізін нақтылайды, деректерді талдау мен қорытынды бөлімін жүйелеуге жетекшілік етеді.</p></div></div>
+      <div class="member"><img src="TEAM_GULZHAN_IMAGE_LINK" alt="Қаношекова Гүлжан"><div class="member-body"><span class="role">Қазақ тілі мен әдебиеті пәні мұғалімі</span><h3>Қаношекова Гүлжан</h3><p>Оқушылардың тілдік белсенділігі, пікір айтуы, дәлел келтіруі және жұптық талқылауда ойын жеткізу әрекеттерін бақылауға үлес қосады.</p></div></div>
+      <div class="member"><img src="https://drive.google.com/thumbnail?id=1ESko0ru_mFmKyq5rPIQZkg-8hODyZfuF&sz=w1200" alt="Аймағамбетова Қаламқас"><div class="member-body"><span class="role">Биология / Science пәні мұғалімі</span><h3>Аймағамбетова Қаламқас</h3><p>Science сабақтарындағы ЖИ қолдаулы жұптық тапсырмаларды ұйымдастыруға және ғылыми өнімдерді талдауға қатысады.</p></div></div>
+      <div class="member"><img src="https://drive.google.com/thumbnail?id=1xnD9Vy1KsWfG0oL-qluQE9VsdR9jjB5Z&sz=w1200" alt="Сабыр Нұрсұлтан"><div class="member-body"><span class="role">Қазақстан тарихы пәні мұғалімі</span><h3>Сабыр Нұрсұлтан</h3><p>Тарихи деректерді салыстыру, себеп-салдарлық талдау және ЖИ дерегін оқулықпен тексеру жұмыстарын жүргізеді.</p></div></div>
+      <div class="member"><img src="TEAM_SHOLPAN_IMAGE_LINK" alt="Әнет Шолпан"><div class="member-body"><span class="role">Сынып кураторы</span><h3>Әнет Шолпан</h3><p>7 «А» сыныбының оқу белсенділігін бақылауға, оқушылармен кері байланыс ұйымдастыруға және сынып динамикасын сипаттауға қолдау көрсетеді.</p></div></div>
+      <div class="member"><img src="https://drive.google.com/thumbnail?id=1jb69AJ_imdrN4A4o1Kud8ArwXYE-btFz&sz=w1200" alt="Зерттеу тобы"><div class="member-body"><span class="role">Ортақ жұмыс</span><h3>Зерттеу тобы</h3><p>Сабақтарды жоспарлау, бақылау парақтарын толтыру, сауалнама нәтижелерін талдау және практикалық ұсыныстар әзірлеу бағытында бірлесіп жұмыс жүргізеді.</p></div></div>
+    </div>
+  </section>
+
+  <section id="ai-tools">
+    <div class="section-title"><h2>Зерттеу сабақтарында қолданылған ЖИ</h2><span>Құралдарға сілтемелер</span></div>
+    <div class="grid-4">
+      <a class="ai-tool" href="https://chatgpt.com/gpts" target="_blank" rel="noopener"><b>GPT / ChatGPT</b><span class="tool-type">Түсіндіру · prompt · талдау</span><small>Құралға өту</small></a>
+      <a class="ai-tool" href="https://gemini.google.com/app?hl=ru" target="_blank" rel="noopener"><b>Gemini</b><span class="tool-type">Инфографика мазмұны · түсіндіру</span><small>Құралға өту</small></a>
+      <a class="ai-tool" href="https://www.napkin.ai/" target="_blank" rel="noopener"><b>Napkin AI</b><span class="tool-type">Кесте · себеп-салдар · схема</span><small>Құралға өту</small></a>
+      <a class="ai-tool" href="https://notebooklm.google/" target="_blank" rel="noopener"><b>Notebook LM</b><span class="tool-type">Дерек жүйелеу · тарихи материал</span><small>Құралға өту</small></a>
+      <a class="ai-tool" href="https://gemini.google/overview/storybook/" target="_blank" rel="noopener"><b>Storybook AI</b><span class="tool-type">Сторибук · оқиғалы өнім</span><small>Құралға өту</small></a>
+      <a class="ai-tool" href="https://workspace.google.com/products/vids/" target="_blank" rel="noopener"><b>Vids</b><span class="tool-type">Видео жоспары · сценарий</span><small>Құралға өту</small></a>
+      <a class="ai-tool" href="https://deepmind.google/models/veo/" target="_blank" rel="noopener"><b>VEO</b><span class="tool-type">Видео жасау · визуализация</span><small>Құралға өту</small></a>
+      <a class="ai-tool" href="https://comicai.com/" target="_blank" rel="noopener"><b>Comix / Comic tool</b><span class="tool-type">Комикс · шығармашылық өнім</span><small>Құралға өту</small></a>
+    </div>
+  </section>
+
+  <section id="results">
+    <div class="section-title"><h2>Деректер мен нәтижелер</h2><span>Көрсеткіш · Динамика · Корреляция</span></div>
+    <div class="grid-2">
+      <div class="metric-card"><h3>Білім сапасы: бастапқы көрсеткіш</h3><div class="metric-row"><span>Science пәні</span><strong>69%</strong><span>6,9 балл</span></div><div class="metric-row"><span>Қазақстан тарихы</span><strong>64%</strong><span>6,4 балл</span></div></div>
+      <div class="card"><span class="pill">Сауалнама қорытындысы</span><h3>Оқушының осал тұстары</h3><p>Сауалнама нәтижелері оқушылардың өз ойын айтуда, дәлел келтіруде және түсінбеген жағдайда үнсіз қалып қоюында қиындық бар екенін көрсетті. Жұппен талқылау оқушылар үшін қолайлы қолдау формасы ретінде анықталды.</p></div>
+    </div>
+  </section>
+
+  <section id="graphs">
+    <div class="section-title"><h2>Зерттеу графиктері</h2><span>Суреттер сайтта бірден көрінеді</span></div>
+
+    <!--
+    =========================================================
+    ДОСЫМ, ГРАФИКТЕРДІҢ СУРЕТІ ОСЫ ЖЕРДЕ ТІКЕЛЕЙ КӨРІНЕДІ.
+
+    Google Drive-тағы суретті сайтта бірден көрсету үшін src ішіне
+    мына форматтағы сілтемені қоясың:
+
+    https://drive.google.com/thumbnail?id=FILE_ID&sz=w1200
+
+    Мысалы:
+    <img src="https://drive.google.com/thumbnail?id=1AbCdEfGh12345&sz=w1200">
+
+    Яғни GRAPH_QUALITY_IMAGE_LINK орнына суреттің direct image link қойылады.
+    =========================================================
+    -->
+
+    <div class="grid-2">
+      <div class="image-card">
+        <img src="https://drive.google.com/thumbnail?id=16oH4hAf7RUHenZB908J8owL7Y-ZxepnO&sz=w1200" alt="Бастапқы көрсеткіштер">
+        <div class="caption">
+          <h3>Бастапқы көрсеткіштер</h3>
+          <p>Science және Қазақстан тарихы пәндері бойынша бастапқы оқу белсенділігінің көрсеткіші.</p>
+        </div>
+      </div>
+
+      <div class="image-card">
+        <img src="https://drive.google.com/thumbnail?id=1nMQ1MJj3e7EGyOHaK3pPv2PKkz38Gu8A&sz=w1200" alt="Сауалнама heatmap">
+        <div class="caption">
+          <h3>Сауалнама нәтижесінің heatmap-кестесі</h3>
+          <p>Оқушылардың оқу әрекетіндегі осал тұстарын визуалды көрсету.</p>
+        </div>
+      </div>
+
+      <div class="image-card">
+        <img src="https://drive.google.com/thumbnail?id=1WSaly-4QJRW5-SCzlecrX9OQiwO6DxgR&sz=w1200" alt="Корреляция графигі">
+        <div class="caption">
+          <h3>Белсенділік пен білім сапасының корреляциясы</h3>
+          <p>Екі айнымалы арасындағы оң байланысты көрсететін график.</p>
+        </div>
+      </div>
+
+      <div class="image-card">
+        <img src="https://drive.google.com/thumbnail?id=1hlnCcVPP3Lb-AU1td_zMnaBQg-fA9K89&sz=w1200" alt="Белсенділік динамикасы">
+        <div class="caption">
+          <h3>Белсенділік динамикасы</h3>
+          <p>Зерттеу сабақтары барысындағы белсенді оқу әрекетінің өзгерісі.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <div class="section-title"><h2>Зерттеу портфолиосы</h2><span>Google Drive арқылы қарау</span></div>
+    <div class="portfolio-list">
+      <a class="portfolio-item" href="https://drive.google.com/thumbnail?id=1mD8CRVk6E58mnk89Br7dw7uJidAternI&sz=w1200" target="_blank" rel="noopener"><span class="num">1</span><b>Бұйрық</b><small>Google Drive арқылы қарау</small></a>
+      <a class="portfolio-item" href="https://drive.google.com/thumbnail?id=1t9s-auRuvnzTiW1zgh_msQxT5Zla6ppq&sz=w1200" target="_blank" rel="noopener"><span class="num">2</span><b>Хаттамалар</b><small>Google Drive арқылы қарау</small></a>
+      <a class="portfolio-item" href="https://drive.google.com/thumbnail?id=1ABxjTB4MgztI84QhmhefrEPfQ6h3xG7z&sz=w1200" target="_blank" rel="noopener"><span class="num">3</span><b>Бастапқы сауалнамалар</b><small>Google Drive арқылы қарау</small></a>
+      <a class="portfolio-item" href="https://drive.google.com/thumbnail?id=1wUI1Eomx9rKTlUxfUOMYxowURO-c6WmW&sz=w1200" target="_blank" rel="noopener"><span class="num">4</span><b>Бастапқы бақылау қорытындылары</b><small>Google Drive арқылы қарау</small></a>
+      <a class="portfolio-item" href="https://drive.google.com/thumbnail?id=1bZ59B2vWXXxl0H9VXk7ZWvDVVsXI8B8h&sz=w1200" target="_blank" rel="noopener"><span class="num">5</span><b>Зерттеу сабақтарын бақылау парақтары</b><small>Google Drive арқылы қарау</small></a>
+      <a class="portfolio-item" href="https://drive.google.com/thumbnail?id=1Qt3Ic7F6KvTzZTzDvhNnYfKgPAD6K5Bj&sz=w1200" target="_blank" rel="noopener"><span class="num">6</span><b>Зерттеу қорытындылары</b><small>Google Drive арқылы қарау</small></a>
+      <a class="portfolio-item" href="https://drive.google.com/thumbnail?id=1sca5LFnItalGSnbpsuammrAG8QyeRdqC" target="_blank" rel="noopener"><span class="num">7</span><b>Қосымшалар</b><small>Google Drive арқылы қарау</small></a>
+    </div>
+  </section>
+
+  <section id="conclusion">
+    <div class="section-title"><h2>Қорытынды және ұсыныстар</h2><span>Негізгі нәтижелер · Келесі қадам</span></div>
+    <div class="grid-2">
+      <div class="card"><h3>Негізгі нәтиже</h3><p>ЖИ қолдаулы жұптық жұмыс оқушылардың оқу әрекетін белсендіреді: олар ЖИ жауабын талдап, оқулықпен тексеріп, өз сөзімен түсіндіріп, нақты өнім арқылы қорғайды.</p></div>
+      <div class="card"><h3>Практикалық ұсыныс</h3><p>ЖИ тапсырмасы әр сабақта нақты өніммен аяқталуы тиіс: кесте, инфографика, сторибук, видео, дерек салыстыру картасы немесе себеп-салдарлық сызба.</p></div>
+    </div>
+    <div style="height:18px"></div><div class="quote">“ЖИ ақпарат береді, жұп талдайды, оқушы дәлелдейді, мұғалім бағыттайды.”</div>
+  </section>
+
+  <footer><div class="footer-inner"><b>LS JOO Aktau · JOO HIGH SCHOOL, Ақтау</b><span>Lesson Study зерттеу жобасы · 2025–2026 оқу жылы</span></div></footer>
+</body>
+</html>
